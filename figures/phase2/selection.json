@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "primary-0356",
+    "metric": "periodic_position_mse_km2",
+    "role": "median_position_unstable",
+    "target_median": 5572.241958458187,
+    "value": 5572.241958458187
+  },
+  {
+    "case_id": "primary-0881",
+    "metric": "periodic_position_mse_km2",
+    "role": "median_position_stable",
+    "target_median": 972.7426351402372,
+    "value": 972.7426351402372
+  },
+  {
+    "case_id": "primary-0943",
+    "metric": "growth_rate_relative_error",
+    "role": "median_unstable_growth_error",
+    "target_median": 0.019067429892658007,
+    "value": 0.019067429892658007
+  },
+  {
+    "case_id": "primary-0357",
+    "metric": "periodic_position_mse_km2",
+    "role": "largest_position_error",
+    "value": 9706.151459100985
+  },
+  {
+    "case_id": "primary-0195",
+    "metric": "absolute_predicted_total_energy_drift",
+    "role": "largest_predicted_energy_drift_magnitude",
+    "value": 0.21931479264134848
+  },
+  {
+    "case_id": "primary-0195",
+    "metric": "periodic_position_mse_km2",
+    "role": "smallest_position_mode_miss",
+    "value": 264.29114782998096
+  },
+  {
+    "case_id": "primary-0118",
+    "metric": "periodic_position_mse_km2",
+    "role": "largest_position_mode_miss",
+    "value": 8947.893158751041
+  }
+]

@@ -13,16 +13,33 @@ This repository intentionally excludes the later field-coupled, solver-only, dir
 - Frozen checkpoints at 500, 2,000, 10,000, and 50,000 optimizer steps
 - Complete 50,000-step training log, per-case validation records, gate decisions, and optimization evidence
 
-Raw EPOCH trajectories are not duplicated. Evaluation and resumed training expect the original converted dataset layout:
+The converted EPOCH trajectory dataset is copied under `data/primary/`, so the
+working tree can train and evaluate Model C without the source project:
 
 ```text
 data/primary/
+├── primary.csv        # frozen parameters, split, and EPOCH seed for every case
 ├── normalization.json
-├── train/*.npz       # 940 trajectories
-└── validation/*.npz  # 30 trajectories
+├── pipeline-status.json
+├── train/*.npz        # 940 trajectories
+├── validation/*.npz   # 30 trajectories
+└── test/*.npz         # 30 trajectories
 ```
 
-The checkpoint embeds the exact normalization values; they are also recorded in `runs/v2.1/normalization.json`.
+The 19 GiB trajectory payload is versioned with Git LFS; the small manifest,
+normalization, pipeline status, and per-case JSON metadata remain ordinary Git
+objects. Cloning therefore requires Git LFS and enough LFS storage/bandwidth on
+the chosen remote. The checkpoint embeds the exact normalization values; they
+are also recorded in `runs/v2.1/normalization.json`.
+
+Dataset generation was deterministic at the protocol level. The frozen
+manifest was sampled with NumPy PCG64 parameter seed `250300274` and split seed
+`14941475`; case `primary-NNNN` used EPOCH seed `8000000 + NNNN`. EPOCH
+v4.19.5 commit `1d046504d4c2c2f4d24528656ca47635ef29766f` used a patch that
+exposed the fixed seed in the input deck. Recreating numerically identical
+trajectories still requires that patched simulator and the pinned build/runtime;
+the Model C repository contains the frozen converted trajectories, not the
+retired bulk SDF output or the EPOCH build system.
 
 ## Model
 
@@ -43,9 +60,12 @@ The two output channels are normalized particle acceleration and normalized elec
 
 ## Setup
 
-Python 3.12 and `uv`:
+Install Git LFS before pulling the trajectory objects. Python 3.12 and `uv` are
+also required:
 
 ```bash
+git lfs install
+git lfs pull
 uv sync
 ```
 
@@ -129,6 +149,45 @@ Generated outputs:
 - `manifest.json`, recording source artifacts and row counts
 
 The complete visualization roadmap is in `VISUALIZATION_PLAN.md`.
+
+## Phase 2 visualizations
+
+Cache the final-checkpoint validation rollouts once, then generate the
+case-level physics figures:
+
+```bash
+uv run modelc-evaluate \
+  data/primary \
+  runs/v2.1/ladder-seed-250300275/step-050000.pt \
+  runs/v2.1/rollouts-step-050000 \
+  --split validation
+
+uv run modelc-rollout-figures \
+  --dataset-root data/primary \
+  --cache-directory runs/v2.1/rollouts-step-050000 \
+  --output-directory figures/phase2
+```
+
+The rollout cache is intentionally ignored by Git. `figures/phase2/` contains:
+
+- `horizon-errors.png`, with all-case position, field, deposited-density, and
+  velocity-distribution error growth;
+- `all-case-field-atlas.png`, covering all 30 validation trajectories;
+- paired phase-space and dynamics figures for the six unique cases selected by
+  the seven frozen scalar roles;
+- `selection.json`, recording the pre-render selection policy and values;
+- `phase2-data.npz`, the compact all-case horizon-error cache;
+- `rollout-reproduction.json`, separating frozen 50,000-step selection metrics
+  from metrics recomputed from the fresh CUDA rollout cache; and
+- `manifest.json`, recording source artifacts and derivations.
+
+The dynamics figures cover electric field, deposited density, Fourier modes,
+particle/field/total energy, and velocity distributions. Full autoregressive
+CUDA inference is not bitwise stable after chaotic error amplification: the
+fresh cache agreed with the frozen record on predicted stability and dominant
+mode in 29 of 30 cases each. Representative selection therefore remains tied
+to the frozen validation records; plotted annotations use the matching fresh
+cached rollout.
 
 ## Tests
 

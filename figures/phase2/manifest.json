@@ -1,0 +1,54 @@
+{
+  "cache_contents": [
+    "times_s",
+    "wrapped_positions_m",
+    "unwrapped_positions_m",
+    "electric_field_v_m"
+  ],
+  "cached_rollout_metrics": "runs/v2.1/rollouts-step-050000/*-metrics.json",
+  "checkpoint": "runs/v2.1/ladder-seed-250300275/step-050000.pt",
+  "checkpoint_sha256": "6b8d16c3cd6ea9b1bdc9af9bd5712c02f390194971065e39f26e785f984156c5",
+  "dataset_root": "data/primary",
+  "derived_products": [
+    "deposited_density",
+    "particle_velocity",
+    "particle_field_total_energy",
+    "electric_field_fourier_amplitudes",
+    "horizon_errors"
+  ],
+  "figure_annotation_source": "fresh cached rollout metrics",
+  "outputs": [
+    "selection.json",
+    "rollout-reproduction.json",
+    "phase2-data.npz",
+    "horizon-errors.png",
+    "all-case-field-atlas.png",
+    "primary-0118-phase-space.png",
+    "primary-0118-dynamics.png",
+    "primary-0195-phase-space.png",
+    "primary-0195-dynamics.png",
+    "primary-0356-phase-space.png",
+    "primary-0356-dynamics.png",
+    "primary-0357-phase-space.png",
+    "primary-0357-dynamics.png",
+    "primary-0881-phase-space.png",
+    "primary-0881-dynamics.png",
+    "primary-0943-phase-space.png",
+    "primary-0943-dynamics.png"
+  ],
+  "rollout_cache": "runs/v2.1/rollouts-step-050000",
+  "schema_version": 1,
+  "selected_case_ids": [
+    "primary-0118",
+    "primary-0195",
+    "primary-0356",
+    "primary-0357",
+    "primary-0881",
+    "primary-0943"
+  ],
+  "selected_unique_case_count": 6,
+  "selection_role_count": 7,
+  "selection_source": "frozen validation records",
+  "validation_case_count": 30,
+  "validation_records": "runs/v2.1/ladder-seed-250300275/validation-step-050000.json"
+}

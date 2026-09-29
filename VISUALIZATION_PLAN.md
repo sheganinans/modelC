@@ -683,13 +683,34 @@ Outputs are committed under `figures/phase1/`. Regenerate them with:
 uv run modelc-figures --run-root runs/v2.1 --output-directory figures/phase1
 ```
 
-### Phase 2: cached inference products
+### Phase 2: cached inference products — complete
 
-1. Run the final checkpoint on all 30 validation trajectories
-2. Cache complete predicted positions and electric fields
-3. Derive density, velocity, energy, and Fourier-mode products from the cache
-4. Freeze deterministic representative-case selection
-5. Generate case-level static figures
+- [x] Run the final checkpoint on all 30 validation trajectories
+- [x] Cache complete predicted positions and electric fields
+- [x] Derive density, velocity, energy, and Fourier-mode products from the cache
+- [x] Freeze deterministic representative-case selection
+- [x] Generate case-level static figures and an all-case field atlas
+
+The raw rollout cache is local and ignored by Git. Regenerate the committed
+figures with:
+
+```bash
+uv run modelc-evaluate \
+  data/primary \
+  runs/v2.1/ladder-seed-250300275/step-050000.pt \
+  runs/v2.1/rollouts-step-050000 \
+  --split validation
+
+uv run modelc-rollout-figures \
+  --dataset-root data/primary \
+  --cache-directory runs/v2.1/rollouts-step-050000 \
+  --output-directory figures/phase2
+```
+
+`selection.json` is derived only from the frozen step-50,000 records, before
+rendering. Fresh CUDA rollout metrics and their differences from the frozen
+records are retained separately in `rollout-reproduction.json`; plot
+annotations refer to the fresh cache that produced the plotted trajectories.
 
 ### Phase 3: checkpoint comparison
 

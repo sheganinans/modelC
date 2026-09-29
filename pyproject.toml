@@ -24,6 +24,7 @@ modelc-prefetch-check = "modelc.prefetch_equivalence_cli:main"
 modelc-diagnose = "modelc.diagnostics_v2_cli:main"
 modelc-assess = "modelc.assess_v2_cli:main"
 modelc-figures = "modelc.figures_cli:main"
+modelc-rollout-figures = "modelc.phase2_figures_cli:main"
 
 [dependency-groups]
 dev = [

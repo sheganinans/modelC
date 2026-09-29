@@ -1,0 +1,27 @@
+{
+  "case_count": 30,
+  "figure_rollout_source": "fresh cached CUDA inference",
+  "metrics": {
+    "growth_rate_relative_error": {
+      "cached_median": 0.05263152363608003,
+      "frozen_median": 0.05647100309723764,
+      "maximum_absolute_case_difference": 0.41659466913247256,
+      "median_absolute_case_difference": 0.004640596263534216
+    },
+    "periodic_position_mse_km2": {
+      "cached_median": 1334.5928651622469,
+      "frozen_median": 1309.6416649588386,
+      "maximum_absolute_case_difference": 253.42146309042346,
+      "median_absolute_case_difference": 30.126430648911082
+    },
+    "predicted_total_energy_drift": {
+      "cached_median": -0.016854072764783862,
+      "frozen_median": -0.015055913041434891,
+      "maximum_absolute_case_difference": 0.019349030521373694,
+      "median_absolute_case_difference": 0.001520236917104456
+    }
+  },
+  "predicted_dominant_mode_agreement_fraction": 0.9666666666666667,
+  "predicted_stability_agreement_fraction": 0.9666666666666667,
+  "selection_source": "frozen step-050000 validation records"
+}
