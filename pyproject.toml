@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Standalone Model C v2.1 plasma graph-network implementation and artifacts"
 requires-python = ">=3.12"
 dependencies = [
+  "matplotlib>=3.10,<4",
   "numpy>=2.2,<3",
   "scipy>=1.15,<2",
   "torch>=2.8,<3",
@@ -22,6 +23,7 @@ modelc-compile-check = "modelc.compile_equivalence_cli:main"
 modelc-prefetch-check = "modelc.prefetch_equivalence_cli:main"
 modelc-diagnose = "modelc.diagnostics_v2_cli:main"
 modelc-assess = "modelc.assess_v2_cli:main"
+modelc-figures = "modelc.figures_cli:main"
 
 [dependency-groups]
 dev = [

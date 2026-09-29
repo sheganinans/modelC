@@ -1,0 +1,32 @@
+{
+  "final_validation_step": 50000,
+  "milestone_steps": [
+    500,
+    2000,
+    10000,
+    50000
+  ],
+  "outputs": [
+    "phase1-data.npz",
+    "training-dynamics.png",
+    "validation-overview.png",
+    "validation-distributions.png",
+    "energy-overview.png",
+    "optimization-efficiency.png"
+  ],
+  "schema_version": 1,
+  "source_artifacts": [
+    "ladder-seed-250300275/training.jsonl",
+    "ladder-seed-250300275/validation-step-000500.json",
+    "ladder-seed-250300275/validation-step-002000.json",
+    "ladder-seed-250300275/validation-step-010000.json",
+    "ladder-seed-250300275/validation-step-050000.json",
+    "optimization/selection.json",
+    "optimization/eager-profile.json",
+    "optimization/prefetch-profile.json"
+  ],
+  "source_run_root": "runs/v2.1",
+  "teacher_validation_count": 100,
+  "training_update_count": 50000,
+  "validation_case_count": 30
+}

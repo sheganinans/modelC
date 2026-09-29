@@ -108,6 +108,28 @@ At 50,000 steps, all teacher-forced and rollout gates passed except energy drift
 
 The model therefore did **not** pass the full development gate. Training was paused at 50,000 before the planned 200,000-step rung. See `RESULTS.md` and the machine-readable records under `runs/v2.1/`.
 
+## Phase 1 visualizations
+
+Generate the artifact-only training and validation figures:
+
+```bash
+uv run modelc-figures \
+  --run-root runs/v2.1 \
+  --output-directory figures/phase1
+```
+
+Generated outputs:
+
+- `training-dynamics.png`
+- `validation-overview.png`
+- `validation-distributions.png`
+- `energy-overview.png`
+- `optimization-efficiency.png`
+- `phase1-data.npz`, a compressed 56-column cache containing the 50,000 training updates, 100 teacher-forced validations, four rollout milestones, and 30 final validation cases
+- `manifest.json`, recording source artifacts and row counts
+
+The complete visualization roadmap is in `VISUALIZATION_PLAN.md`.
+
 ## Tests
 
 ```bash

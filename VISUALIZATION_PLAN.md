@@ -668,14 +668,20 @@ Interactive or static-browser presentation of all 30 validation cases.
 
 ## 12. Implementation sequence
 
-### Phase 1: artifact-only figures
+### Phase 1: artifact-only figures — complete
 
-1. Parse the 50,000-step training log once into compact tabular data
-2. Generate per-step training curves
-3. Generate teacher-forced validation curves
-4. Generate the four-point rollout ladder
-5. Generate aggregate 50,000-step parity, confusion, and distribution plots
-6. Generate the optimization-efficiency appendix
+- [x] Parse the 50,000-step training log once into compact tabular data
+- [x] Generate per-step training curves
+- [x] Generate teacher-forced validation curves
+- [x] Generate the four-point rollout ladder
+- [x] Generate aggregate 50,000-step parity, confusion, and distribution plots
+- [x] Generate the optimization-efficiency appendix
+
+Outputs are committed under `figures/phase1/`. Regenerate them with:
+
+```bash
+uv run modelc-figures --run-root runs/v2.1 --output-directory figures/phase1
+```
 
 ### Phase 2: cached inference products
 
