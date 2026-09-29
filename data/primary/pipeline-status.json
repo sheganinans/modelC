@@ -1,0 +1,7 @@
+{
+  "completed_cases": 1000,
+  "last_case_id": "primary-0999",
+  "manifest": "manifests/primary.csv",
+  "raw_retained": false,
+  "requested_cases": 1000
+}

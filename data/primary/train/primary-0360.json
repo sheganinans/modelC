@@ -1,0 +1,14 @@
+{
+  "case_id": "primary-0360",
+  "first_time_s": 1.9805368152390278e-06,
+  "grid_points": 400,
+  "last_time_s": 0.15000189731275088,
+  "learned_snapshots": 251,
+  "learned_stride": 4,
+  "maximum_learned_interval_s": 0.0006020831918340797,
+  "minimum_learned_interval_s": 0.0005981221182014967,
+  "particles": 3200,
+  "raw_snapshots": 1001,
+  "schema_version": 1,
+  "split": "train"
+}

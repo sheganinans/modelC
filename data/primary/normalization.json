@@ -1,0 +1,10 @@
+{
+  "acceleration_mean_m_s2": -928.8382580660871,
+  "acceleration_std_m_s2": 296032078.6522332,
+  "electric_field_mean_v_m": -7.642233981345034e-09,
+  "electric_field_std_v_m": 0.0016793817386624608,
+  "velocity_mean_m_s": -13.680496151362187,
+  "velocity_std_m_s": 3202387.0190726463,
+  "weight_max": 12486.837402666908,
+  "weight_min": 1567.2049486494707
+}

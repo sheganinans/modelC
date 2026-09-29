@@ -4,4 +4,4 @@ __pycache__/
 *.py[cod]
 *.tmp
 outputs/
-data/
+runs/v2.1/rollouts-step-050000/
