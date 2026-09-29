@@ -1,0 +1,30 @@
+{
+  "all_development_gates_pass": false,
+  "decision": "continue_to_50000",
+  "evaluated_transition": {
+    "from_step": 2000,
+    "to_step": 10000
+  },
+  "meaningful_improvement": true,
+  "minimum_meaningful_relative_improvement": 0.1,
+  "reason": "All three tracked failed rollout metrics improved by more than 10%; diminishing returns have not been reached. Growth and energy gates remain failed.",
+  "stop_after_successive_nonimproving_milestones": 2,
+  "successive_nonimproving_milestones": 0,
+  "tracked_metrics": {
+    "energy_drift_magnitude_ratio": {
+      "from": 2442.095219163599,
+      "relative_improvement": 0.7145091617464983,
+      "to": 697.195811213885
+    },
+    "field_mse_to_persistence_ratio": {
+      "from": 1.1323965909096112,
+      "relative_improvement": 0.8857084314425798,
+      "to": 0.12942338260413472
+    },
+    "median_unstable_growth_relative_error": {
+      "from": 0.2631948356321635,
+      "relative_improvement": 0.17856201000639504,
+      "to": 0.21619823675838162
+    }
+  }
+}

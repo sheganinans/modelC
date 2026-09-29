@@ -1,0 +1,43 @@
+{
+  "absolute_floors": {
+    "acceleration_loss_max_abs_difference": 1e-07,
+    "field_loss_max_abs_difference": 1e-07,
+    "gradient_max_abs_difference": 1e-07,
+    "gradient_relative_l2_difference": 1e-06,
+    "output_max_abs_difference": 1e-05,
+    "parameter_max_abs_difference": 1e-07
+  },
+  "acceptance_tolerances": {
+    "acceleration_loss_max_abs_difference": 0.0007839212194085121,
+    "field_loss_max_abs_difference": 0.0006664842367172241,
+    "gradient_max_abs_difference": 0.05517578125,
+    "gradient_relative_l2_difference": 0.10453098330940157,
+    "output_max_abs_difference": 0.0625,
+    "parameter_max_abs_difference": 0.0006870105862617493
+  },
+  "eager_control_runs": 3,
+  "eager_repeat_control_envelope": {
+    "acceleration_loss_max_abs_difference": 0.00039196060970425606,
+    "field_loss_max_abs_difference": 0.00033324211835861206,
+    "gradient_max_abs_difference": 0.027587890625,
+    "gradient_relative_l2_difference": 0.052265491654700784,
+    "output_max_abs_difference": 0.03125,
+    "parameter_max_abs_difference": 0.00034350529313087463
+  },
+  "generator_state_exact": true,
+  "graphs_exact": true,
+  "interpretation": "Prefetch must preserve graphs and NumPy RNG state exactly; CUDA numeric deltas must stay within twice the maximum of three same-path eager repeat controls.",
+  "noise_multiplier": 2.0,
+  "numerical_equivalence": true,
+  "prefetch_vs_eager": {
+    "acceleration_loss_max_abs_difference": 0.0003558543976396322,
+    "field_loss_max_abs_difference": 9.010359644889832e-05,
+    "gradient_max_abs_difference": 0.02392578125,
+    "gradient_relative_l2_difference": 0.04245565392071766,
+    "output_max_abs_difference": 0.03125,
+    "parameter_max_abs_difference": 0.00031705014407634735
+  },
+  "status": "accepted",
+  "strict_zero_equivalence": false,
+  "updates": 10
+}

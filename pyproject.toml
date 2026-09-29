@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modelc-v2-1"
+version = "0.1.0"
+description = "Standalone Model C v2.1 plasma graph-network implementation and artifacts"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.2,<3",
+  "scipy>=1.15,<2",
+  "torch>=2.8,<3",
+]
+
+[project.scripts]
+modelc-train = "modelc.ladder_cli:main"
+modelc-evaluate = "modelc.evaluate_cli:main"
+modelc-inspect = "modelc.checkpoint_cli:main"
+modelc-profile = "modelc.profile_v2_cli:main"
+modelc-compile-check = "modelc.compile_equivalence_cli:main"
+modelc-prefetch-check = "modelc.prefetch_equivalence_cli:main"
+modelc-diagnose = "modelc.diagnostics_v2_cli:main"
+modelc-assess = "modelc.assess_v2_cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modelc"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

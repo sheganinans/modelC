@@ -1,0 +1,9 @@
+{
+  "acceleration_loss_max_abs_difference": 0.00018568825908005238,
+  "field_loss_max_abs_difference": 0.000211348757147789,
+  "generator_state_exact": true,
+  "graphs_exact": true,
+  "parameter_max_abs_difference": 0.0001855418086051941,
+  "status": "rejected",
+  "updates": 10
+}

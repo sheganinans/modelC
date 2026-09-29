@@ -1,0 +1,23 @@
+{
+  "status": "rejected_without_experiment",
+  "decision": "Retain gradient_accumulation=2 with one graph resident per forward/backward pass; do not form a disjoint two-graph batch.",
+  "reason": "A disjoint batch preserves neither the current memory envelope nor a credible speed path on the 8.15 GiB device. Existing sequential accumulation already preserves the effective batch of two, while a disjoint batch would retain both graphs' activations and edges concurrently.",
+  "device_memory_gib": 8.15,
+  "observed_allocator_failures": [
+    {
+      "attempted_allocation_mib": 411,
+      "free_memory_mib": 115
+    },
+    {
+      "attempted_allocation_mib": 459,
+      "free_memory_mib": 423
+    }
+  ],
+  "semantic_baseline": {
+    "gradient_accumulation": 2,
+    "resident_graphs_per_microbatch": 1,
+    "effective_examples_per_update": 2
+  },
+  "experiment_run": false,
+  "frozen_constraint": "Larger resident batches are prohibited after observed near-capacity allocator failures; preserving the effective batch through sequential accumulation is required."
+}

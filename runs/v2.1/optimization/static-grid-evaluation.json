@@ -1,0 +1,40 @@
+{
+  "box_length_exact_across_samples": true,
+  "eager_preparation_fraction_of_step": 0.250085,
+  "exactness_constraint": "Per-receiver nearest-128 sorting mixes particle and grid candidates, so cached grid-grid candidates cannot be concatenated without reapplying the global distance and sender-index ordering.",
+  "frozen_minimum_speed_fraction": 0.05,
+  "full_edge_count": {
+    "maximum": 150346,
+    "median": 133827.0,
+    "minimum": 131574
+  },
+  "graph_rebuild_exact_all_samples": true,
+  "grid_positions_exact_across_samples": true,
+  "node_counts": {
+    "grid": 400,
+    "particle": 3200,
+    "total": 3600
+  },
+  "optimistic_end_to_end_speed_fraction_upper_bound": 0.014614796515319264,
+  "optimistic_upper_bound_basis": "eager preparation share multiplied by measured grid-only graph time divided by full-example time; assumes all grid-only work disappears at zero merge cost",
+  "reason": "Even an impossible perfect removal of every static grid-grid edge operation has an optimistic end-to-end upper bound below the frozen 5% speed threshold; exact neighbor truncation still requires merging static and dynamic candidates.",
+  "sample_source": "step-002000 checkpoint NumPy generator state",
+  "samples": 30,
+  "static_grid_grid_edge_count": {
+    "grid_only_graph_edge_count": 2000,
+    "maximum": 2000,
+    "median": 2000.0,
+    "minimum": 2000
+  },
+  "static_grid_grid_edge_fraction": {
+    "maximum": 0.01520057154148996,
+    "median": 0.014944723344816259
+  },
+  "status": "rejected",
+  "timing_seconds": {
+    "full_example_median": 0.1040763880009763,
+    "full_graph_rebuild_median": 0.0925306159988395,
+    "graph_share_of_example_median": 0.8890644436850701,
+    "grid_only_graph_median": 0.0060821529987151735
+  }
+}

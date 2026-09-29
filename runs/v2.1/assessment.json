@@ -1,0 +1,91 @@
+{
+  "decision": "do not generate fresh panel",
+  "diagnostics_complete": true,
+  "fresh_confirmation_panel_allowed": false,
+  "milestones": [
+    {
+      "acceleration_mse_to_persistence_ratio": 0.10669402283305335,
+      "all_development_gates_pass": false,
+      "dominant_mode_exact_accuracy": 0.1,
+      "energy_drift_magnitude_ratio": 1215.4551033969797,
+      "field_mse_to_persistence_ratio": 1.246300531388485,
+      "median_periodic_position_mse_km2": 4180.730970018096,
+      "median_unstable_growth_relative_error": 0.4253858085018851,
+      "rollout_gates": {
+        "all_finite": true,
+        "dominant_mode_above_chance": true,
+        "energy_same_order": false,
+        "position_mse": true,
+        "stability_above_majority": false,
+        "unstable_growth": false
+      },
+      "stability_classification_accuracy": 0.7,
+      "step": 500,
+      "teacher_forced_gate": false
+    },
+    {
+      "acceleration_mse_to_persistence_ratio": 0.05495951284005474,
+      "all_development_gates_pass": false,
+      "dominant_mode_exact_accuracy": 0.23333333333333334,
+      "energy_drift_magnitude_ratio": 2442.095219163599,
+      "field_mse_to_persistence_ratio": 1.1323965909096112,
+      "median_periodic_position_mse_km2": 5840.922442258604,
+      "median_unstable_growth_relative_error": 0.2631948356321635,
+      "rollout_gates": {
+        "all_finite": true,
+        "dominant_mode_above_chance": true,
+        "energy_same_order": false,
+        "position_mse": true,
+        "stability_above_majority": true,
+        "unstable_growth": false
+      },
+      "stability_classification_accuracy": 0.8666666666666667,
+      "step": 2000,
+      "teacher_forced_gate": false
+    },
+    {
+      "acceleration_mse_to_persistence_ratio": 0.008843811605493707,
+      "all_development_gates_pass": false,
+      "dominant_mode_exact_accuracy": 0.5,
+      "energy_drift_magnitude_ratio": 697.195811213885,
+      "field_mse_to_persistence_ratio": 0.12942338260413472,
+      "median_periodic_position_mse_km2": 2270.1943161339586,
+      "median_unstable_growth_relative_error": 0.21619823675838162,
+      "rollout_gates": {
+        "all_finite": true,
+        "dominant_mode_above_chance": true,
+        "energy_same_order": false,
+        "position_mse": true,
+        "stability_above_majority": true,
+        "unstable_growth": false
+      },
+      "stability_classification_accuracy": 0.7333333333333333,
+      "step": 10000,
+      "teacher_forced_gate": true
+    },
+    {
+      "acceleration_mse_to_persistence_ratio": 0.0006605740468026549,
+      "all_development_gates_pass": false,
+      "dominant_mode_exact_accuracy": 0.7666666666666667,
+      "energy_drift_magnitude_ratio": 75.39233249183675,
+      "field_mse_to_persistence_ratio": 0.09545196901859089,
+      "median_periodic_position_mse_km2": 1309.6416649588386,
+      "median_unstable_growth_relative_error": 0.019067429892658007,
+      "rollout_gates": {
+        "all_finite": true,
+        "dominant_mode_above_chance": true,
+        "energy_same_order": false,
+        "position_mse": true,
+        "stability_above_majority": true,
+        "unstable_growth": true
+      },
+      "stability_classification_accuracy": 0.9666666666666667,
+      "step": 50000,
+      "teacher_forced_gate": true
+    }
+  ],
+  "multi_step_training_indicated": false,
+  "v1_autoregressive_gate": false,
+  "v1_checkpoint_diagnosis": "teacher-forced one-step failure",
+  "v1_teacher_forced_gate": false
+}

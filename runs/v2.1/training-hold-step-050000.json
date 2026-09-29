@@ -1,0 +1,21 @@
+{
+  "status": "paused_by_user_before_200000_step_rung",
+  "active_training_process": false,
+  "completed_step": 50000,
+  "selected_checkpoint": "runs/v2.1/ladder-seed-250300275/best.pt",
+  "selected_checkpoint_step": 50000,
+  "selected_position_mse_km2": 1309.6416649588386,
+  "milestone_checkpoint": "runs/v2.1/ladder-seed-250300275/step-050000.pt",
+  "sha256": {
+    "best.pt": "50fa7edf0d5efbdddfba265a258ff84d8409e63a1825677ad12e412bde5082b5",
+    "step-050000.pt": "6b8d16c3cd6ea9b1bdc9af9bd5712c02f390194971065e39f26e785f984156c5"
+  },
+  "resume_command_contract": {
+    "milestones": [500, 2000, 10000, 50000, 200000],
+    "compile_model": false,
+    "prefetch_workers": 1,
+    "prefetch_queue_depth": 4,
+    "gradient_accumulation": 2
+  },
+  "note": "A stale periodic resume.pt may remain at step 49500; resume selection correctly prefers the newer step-050000 milestone checkpoint."
+}

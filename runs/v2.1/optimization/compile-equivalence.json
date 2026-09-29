@@ -1,0 +1,19 @@
+{
+  "compiled_loss": 0.1642756462097168,
+  "eager_loss": 0.1645142138004303,
+  "edge_features_sha256": "0c14a70f6447b3a860e4f5e26a2cb6cbc737579330019c9ad84754cd0137eaa3",
+  "edge_index_sha256": "7728ba61237be27525ce8b5df96b9211724c9f7dafc753138a2891736e094125",
+  "example_end_index": 177,
+  "example_path": "data/primary/train/primary-0281.npz",
+  "gradient_max_abs_difference": 0.00390625,
+  "gradient_relative_l2_difference": 0.004421294606860535,
+  "loss_relative_difference": 0.0014501336097493905,
+  "output_max_abs_difference": 0.03125,
+  "output_rmse_difference": 0.0043236913234357965,
+  "status": "rejected",
+  "thresholds": {
+    "gradient_relative_l2": 0.02,
+    "loss_relative": 0.01,
+    "output_max_abs": 0.02
+  }
+}

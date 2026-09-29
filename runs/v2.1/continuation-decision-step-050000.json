@@ -1,0 +1,33 @@
+{
+  "all_development_gates_pass": false,
+  "decision": "continue_to_200000",
+  "evaluated_transition": {
+    "from_step": 10000,
+    "to_step": 50000
+  },
+  "meaningful_improvement": true,
+  "minimum_meaningful_relative_improvement": 0.1,
+  "reason": "All three tracked metrics again improved by more than 10%. Every development gate except energy_same_order now passes, so diminishing returns have not been reached.",
+  "remaining_failed_gates": [
+    "energy_same_order"
+  ],
+  "stop_after_successive_nonimproving_milestones": 2,
+  "successive_nonimproving_milestones": 0,
+  "tracked_metrics": {
+    "energy_drift_magnitude_ratio": {
+      "from": 697.195811213885,
+      "relative_improvement": 0.8918634746807049,
+      "to": 75.39233249183675
+    },
+    "field_mse_to_persistence_ratio": {
+      "from": 0.12942338260413472,
+      "relative_improvement": 0.26248281339896407,
+      "to": 0.09545196901859089
+    },
+    "median_unstable_growth_relative_error": {
+      "from": 0.21619823675838162,
+      "relative_improvement": 0.9118058029586645,
+      "to": 0.019067429892658007
+    }
+  }
+}

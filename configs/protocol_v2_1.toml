@@ -1,0 +1,72 @@
+[study]
+protocol_version = "2.1"
+purpose = "semantics-preserving Model C training and evaluation"
+output_root = "runs/v2.1"
+
+[model]
+node_input_width = 18
+edge_input_width = 2
+latent_width = 209
+hidden_width = 185
+message_passing_steps = 11
+output_width = 2
+parameter_count = 3116945
+radius_m = 2532.908790395294
+maximum_neighbors = 128
+history_snapshots = 8
+
+[dataset]
+train_trajectories = 940
+validation_trajectories = 30
+snapshots_per_trajectory = 251
+particles_per_trajectory = 3200
+field_cells = 400
+
+[training]
+seed = 250300275
+maximum_steps = 200000
+completed_steps = 50000
+milestones = [500, 2000, 10000, 50000, 200000]
+effective_batch_size = 2
+gradient_accumulation = 2
+learning_rate = 0.0009714555159814416
+teacher_validation_frequency = 500
+checkpoint_selector = "median complete-rollout periodic-position MSE across all validation trajectories"
+
+[profile]
+updates = 100
+warmup_updates = 10
+synchronize_cuda_for_stage_timings = true
+
+[compile]
+enabled = false
+dynamic = true
+backend = "inductor"
+minimum_speedup_fraction = 0.05
+output_max_abs_tolerance = 0.02
+loss_relative_tolerance = 0.01
+gradient_relative_l2_tolerance = 0.02
+
+[prefetch]
+enabled = true
+workers = 1
+queue_depth_examples = 4
+minimum_speedup_fraction = 0.05
+preserve_rng_order = true
+drain_at_milestones = true
+
+[validation]
+trajectory_count = 30
+teacher_forced_end_index = 127
+position_mse_max_km2 = 9492.67
+unstable_growth_relative_error_max = 0.15
+energy_drift_magnitude_ratio_max = 10.0
+require_all_finite = true
+require_teacher_forced_beats_persistence = true
+require_stability_accuracy_above_majority = true
+require_dominant_mode_accuracy_above_chance = true
+
+[diminishing_returns]
+minimum_relative_improvement = 0.10
+tracked_failed_metrics = ["field_mse_to_persistence_ratio", "median_unstable_growth_relative_error", "energy_drift_magnitude_ratio"]
+stop_after_successive_nonimproving_milestones = 2

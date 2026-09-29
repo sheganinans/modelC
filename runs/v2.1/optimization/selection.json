@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    "runs/v2.1/optimization/eager-profile.json",
+    "runs/v2.1/optimization/prefetch-profile.json",
+    "runs/v2.1/optimization/prefetch-equivalence.json",
+    "runs/v2.1/optimization/compile-equivalence.json",
+    "runs/v2.1/optimization/static-grid-evaluation.json",
+    "runs/v2.1/optimization/batching-decision.json"
+  ],
+  "benchmarks": {
+    "compiled_dynamic": {
+      "equivalence": "rejected",
+      "relative_throughput_gain": 0.5902233596360527,
+      "updates_per_second": 0.5373447742134082
+    },
+    "eager": {
+      "equivalence": "reference",
+      "relative_throughput_gain": 0.0,
+      "updates_per_second": 0.3379052200166321
+    },
+    "eager_prefetch_1": {
+      "equivalence": "accepted",
+      "relative_throughput_gain": 0.22936229438153544,
+      "updates_per_second": 0.41540793656314434
+    }
+  },
+  "configuration": {
+    "compile_model": false,
+    "gradient_accumulation": 2,
+    "prefetch_queue_depth": 4,
+    "prefetch_workers": 1
+  },
+  "decision": "Select the fastest variant that passed the frozen equivalence checks. Dynamic compilation was faster but exceeded the output maximum-absolute threshold. Prefetch preserved sampled graphs and NumPy RNG state exactly and stayed within measured same-path CUDA repeat noise for outputs, gradients, losses, and parameter updates.",
+  "diminishing_returns_stop": "One worker already reduced median prefetch wait to 0.000213 s/update; more workers or queue depth cannot materially improve the measured critical path.",
+  "rejected_options": {
+    "compiled_dynamic": "output_max_abs_difference=0.03125 exceeded frozen threshold 0.02",
+    "larger_resident_batch": "prohibited by observed allocator failures on 8.15 GiB device; sequential accumulation already preserves effective batch two",
+    "static_grid_edge_cache": "optimistic end-to-end speed upper bound 0.0146148 was below frozen 0.05 minimum"
+  },
+  "selected_variant": "eager_prefetch_1",
+  "status": "selected"
+}
