@@ -4,6 +4,9 @@ Standalone extraction of the **v2.1 Model C** plasma graph network, its training
 
 This repository intentionally excludes the later field-coupled, solver-only, direct-force, energy-projection, phase-grid, FNO, and energetic-tail experiments from the source project.
 
+Read the [integrated results and project status](RESULTS.md) for the complete
+quantitative and visual assessment.
+
 ## Included
 
 - Exact v2.1 encode-process-decode graph network: `src/modelc/model.py`
@@ -126,7 +129,7 @@ At 50,000 steps, all teacher-forced and rollout gates passed except energy drift
 | Median density / field spectrum NRMSE | 0.86363 / 0.81187 |
 | Energy-drift magnitude ratio | 75.392× |
 
-The model therefore did **not** pass the full development gate. Training was paused at 50,000 before the planned 200,000-step rung. See `RESULTS.md` and the machine-readable records under `runs/v2.1/`.
+The model therefore did **not** pass the full development gate. Training was paused at 50,000 before the planned 200,000-step rung. See the [integrated results and project status](RESULTS.md) and the machine-readable records under `runs/v2.1/`.
 
 ## Phase 1 visualizations
 
